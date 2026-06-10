@@ -9,7 +9,7 @@ Build-Depends:
     python3-all,
     python3-poetry-core,
     python3-pytest,
-Standards-Version: 4.5.1
+Standards-Version: 4.7.4
 Testsuite: autopkgtest-pkg-python
 Homepage: https://github.com/davesteele/argparse_formatter
 Vcs-Browser: https://github.com/davesteele/argparse_formatter/tree/debian
