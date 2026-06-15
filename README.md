@@ -123,7 +123,7 @@ Install from [PyPI](https://pypi.org/project/argparse-formatter/) with:
 
 Or:
 
-    sudo apt install python3-argparse-formatter
+    sudo apt install python-argparse-formatter
 
 To use the formatter:
 
