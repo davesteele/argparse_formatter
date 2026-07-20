@@ -39,7 +39,7 @@ test = [
 Homepage = "https://github.com/davesteele/argparse_formatter/"
 Source = "https://github.com/davesteele/argparse_formatter.git"
 Issues = "https://github.com/davesteele/argparse_formatter/issues"
-Changelog = "https://github.com/davesteele/pwndck/blob/main/CHANGELOG.md"
+Changelog = "https://github.com/davesteele/argparse_formatter/blob/main/CHANGELOG.md"
 
 [project.scripts]
 
@@ -57,7 +57,7 @@ profile = "black"
 
 [tool.pytest.ini_options]
 addopts = "--import-mode=importlib"
-testpaths = [ "pwndck", "test" ]
+testpaths = [ "argparse_formatter", "test" ]
 markers = [
 	"webtest: tests requiring internet access",
 	"always_run: default config.py marker for universal tests",
