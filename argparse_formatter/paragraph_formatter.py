@@ -8,6 +8,10 @@ from argparse import HelpFormatter
 import re as _re
 import textwrap
 
+INDENT_MATCH = r"( *)"
+LIST_MATCH = r"( *)(([*\-+>]+|\w+\)|\w\.|\w+\:) +)"
+
+
 class ParagraphHelpFormatter(HelpFormatter):
     """Help message formatter which respects paragraphs and bulleted lists.
 
@@ -24,12 +28,17 @@ class ParagraphHelpFormatter(HelpFormatter):
         return "\n".join(linearray)
 
     def _indents(self, line):
-        """Return line indent level and "sub_indent" for bullet list text."""
+        indent = 0
+        submatch = 0
 
-        indent = len(_re.match(r"( *)", line).group(1))
-        list_match = _re.match(r"( *)(([*\-+>]+|\w+\)|\w+\.) +)", line)
+        indent_match = _re.match(INDENT_MATCH, line)
+        if indent_match:
+            indent = len(indent_match.group(1))
+
+        list_match = _re.match(LIST_MATCH, line)
         if list_match:
-            sub_indent = indent + len(list_match.group(2))
+            submatch = list_match.group(2)
+            sub_indent = indent + len(submatch)
         else:
             sub_indent = indent
 
