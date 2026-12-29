@@ -165,3 +165,42 @@ def test_bullet_chars(bullet_case):
     out = "\n".join(lines)
     print(out)
     assert bullet_case.out == out
+
+
+def test_table_in_list():
+    text = """\
+        1. Choose a format
+           | Name  | Size |
+           | :---  | ---: |
+           | Small |    1 |
+        2. Continue"""
+    fmt = ParagraphHelpFormatter("foo")
+    assert fmt._split_lines(text, 40) == textwrap.dedent(text).splitlines()
+
+
+def test_indented_table_at_start():
+    fmt = ParagraphHelpFormatter("foo")
+    text = "\n  | a | b |\n  | 1 | 2 |\nEnd"
+    assert fmt._fill_text(text, 40, " ") == "   | a | b |\n   | 1 | 2 |\n End"
+
+
+def test_table_between_paragraphs():
+    fmt = ParagraphHelpFormatter("foo")
+    text = "a | b\nor c\n| x  | y  |\n| 1  | 2  |\nmore\ntext here"
+    assert fmt._para_reformat(text, 10) == [
+        "a | b or c",
+        "| x  | y  |",
+        "| 1  | 2  |",
+        "more text",
+        "here",
+    ]
+
+
+def test_pipes_on_separate_lines():
+    fmt = ParagraphHelpFormatter("foo")
+    assert fmt._split_lines("| some text\n| more text |", 10) == [
+        "| some",
+        "text |",
+        "more text",
+        "|",
+    ]
