@@ -61,6 +61,10 @@ Supported list styles are as follows:
     key: item
 ```
 
+The formatter preserves the spacing in table rows with at least two columns
+and a `|` at both ends, such as `| Small |    1 |`. It keeps each row on one
+line, even when the row exceeds the available width.
+
 ParagraphHelpFormatter has been submitted for inclusion in Python3.15 - 
 [PR22129](https://github.com/python/cpython/pull/22129).
 
